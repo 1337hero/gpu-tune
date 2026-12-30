@@ -1,0 +1,6 @@
+# Allow users in the `video` group to tune amdgpu power, overdrive, and fan targets without sudo.
+ACTION=="add|bind|change", SUBSYSTEM=="pci", DRIVER=="amdgpu", ATTR{vendor}=="0x1002", \
+  RUN+="/bin/sh -c 'for f in power/control power_dpm_force_performance_level pp_od_clk_voltage gpu_od/fan_ctrl/fan_target_temperature; do p=\"%S%p/$f\"; [ -e \"$p\" ] && chgrp video \"$p\" && chmod 0664 \"$p\"; done'"
+
+ACTION=="add|change", SUBSYSTEM=="hwmon", ATTR{name}=="amdgpu", \
+  RUN+="/bin/sh -c 'p=\"%S%p/power1_cap\"; [ -e \"$p\" ] && chgrp video \"$p\" && chmod 0664 \"$p\"'"

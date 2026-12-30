@@ -1,0 +1,12 @@
+[Unit]
+Description=Apply gpu-tune profile '%i' to AMD GPUs
+After=systemd-modules-load.service systemd-udev-settle.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/gpu-tune boot start %i
+ExecStop=/usr/bin/gpu-tune boot end
+
+[Install]
+WantedBy=multi-user.target

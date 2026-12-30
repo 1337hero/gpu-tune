@@ -1,0 +1,13 @@
+[Unit]
+Description=Apply default gpu-tune profile to AMD GPUs
+After=systemd-modules-load.service systemd-udev-settle.service
+ConditionPathExists=/etc/gpu-tune/config.toml
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/gpu-tune boot start
+ExecStop=/usr/bin/gpu-tune boot end
+
+[Install]
+WantedBy=multi-user.target

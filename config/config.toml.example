@@ -1,0 +1,49 @@
+# gpu-tune configuration (/etc/gpu-tune/config.toml)
+#
+# Built-in profiles (min, eco, max, stock) are conservative by default:
+# 0 mV undervolt, stock MCLK, and stock fan target, using the real power
+# limits reported by the amdgpu driver.
+#
+# Defining a profile with the same name here overrides the built-in one.
+# Undervolting and memory overclocking are opt-in — test stability before
+# setting `default_profile` for boot autostart.
+
+# Profile applied at boot by `gpu-tune.service`:
+# default_profile = "eco"
+
+[profiles.min]
+description = "Minimum driver power cap (conservative)"
+power_cap = "min"
+uv_mv = 0
+sclk_offset_mhz = 0
+
+[profiles.eco]
+description = "Balanced efficiency (~85% of default cap)"
+power_cap = "85%"
+uv_mv = 0
+sclk_offset_mhz = 0
+
+[profiles.max]
+description = "Maximum driver power cap"
+power_cap = "max"
+uv_mv = 0
+sclk_offset_mhz = 0
+
+[profiles.stock]
+description = "Hardware factory defaults (resets overdrive)"
+reset = true
+power_cap = "default"
+
+# Example opt-in tuned profile (values vary by silicon — test step by step):
+#
+# [profiles.eco-uv]
+# description = "250W cap with -50mV undervolt and 60°C fan target"
+# power_cap = 250
+# uv_mv = -50
+# sclk_offset_mhz = 0
+# mclk_mhz = 1350
+# fan_target_c = 60
+#
+# Optional per-card overrides inside any profile (full or short PCI address):
+# [profiles.eco-uv.cards."0000:06:00.0"]
+# uv_mv = -40

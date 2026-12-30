@@ -1,0 +1,20 @@
+post_install() {
+  udevadm control --reload-rules 2>/dev/null || true
+  udevadm trigger --subsystem-match=pci --subsystem-match=hwmon 2>/dev/null || true
+  cat <<'EOF'
+==> gpu-tune setup notes:
+  1. Overdrive (undervolt, clock offsets, MCLK) requires amdgpu overdrive enabled:
+       echo 'options amdgpu ppfeaturemask=0xfff7ffff' | sudo tee /etc/modprobe.d/99-amdgpu-overdrive.conf
+       sudo mkinitcpio -P && reboot
+  2. To run apply/reset/TUI without sudo, add your user to the 'video' group and re-login:
+       sudo usermod -aG video "$USER"
+  3. Edit /etc/gpu-tune/config.toml to customize profiles or set default_profile, then:
+       sudo systemctl enable --now gpu-tune.service
+     (or per-profile: sudo systemctl enable --now gpu-tune@eco.service)
+EOF
+}
+
+post_upgrade() {
+  udevadm control --reload-rules 2>/dev/null || true
+  udevadm trigger --subsystem-match=pci --subsystem-match=hwmon 2>/dev/null || true
+}
