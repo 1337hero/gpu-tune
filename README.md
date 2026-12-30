@@ -80,6 +80,10 @@ gpu-tune reset --dry-run
 
 > **Note on memory clock units:** `mclk_mhz` uses real sysfs MHz (matching `pp_od_clk_voltage` and `freq2_input`, e.g. `1380`), not the 2× effective DDR rate.
 
+## Tuning reports
+
+One die's voltage offset means nothing on another, so `docs/tuning/` records what actually held up on real cards — hardware, exact settings, verify results, and the error count. `docs/tuning/verify.sh` repeats an identical perplexity pass and fails if the GPU computes a different answer for the same input. See [`docs/tuning/README.md`](docs/tuning/README.md).
+
 ## Configuration (`/etc/gpu-tune/config.toml`)
 
 See [`config/config.toml.example`](config/config.toml.example).
