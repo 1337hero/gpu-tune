@@ -76,7 +76,12 @@ If OverDrive is disabled, offer the user their distro's method:
   sudo mkinitcpio -P
   # reboot required
   ```
-- **Kernel command line (GRUB / systemd-boot / other distros):** add `amdgpu.ppfeaturemask=0xfff7ffff` and regenerate bootloader config, then reboot.
+- **Fedora (`grubby`):**
+  ```sh
+  sudo grubby --update-kernel=ALL --args="amdgpu.ppfeaturemask=0xfff7ffff"
+  # reboot required
+  ```
+- **Other distros (GRUB / systemd-boot):** add `amdgpu.ppfeaturemask=0xfff7ffff` to the kernel command line, regenerate bootloader config, and reboot.
 
 (`0xfff7ffff` enables OverDrive while leaving bit 19 off to avoid display flicker/stutter on some monitors.)
 

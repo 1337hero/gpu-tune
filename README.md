@@ -13,7 +13,7 @@ AMD RDNA4 GPU power cap, undervolt, clock, and fan target manager for Linux (`am
 
 Changing voltage offsets, clock offsets, or memory clocks requires `amdgpu` OverDrive (`pp_od_clk_voltage`). Power caps work without it, but overdrive tuning does not.
 
-Enable it via modprobe (recommended on Arch):
+Enable it via modprobe (Arch Linux):
 
 ```sh
 echo 'options amdgpu ppfeaturemask=0xfff7ffff' | sudo tee /etc/modprobe.d/99-amdgpu-overdrive.conf
@@ -21,7 +21,14 @@ sudo mkinitcpio -P
 sudo reboot
 ```
 
-Or add `amdgpu.ppfeaturemask=0xfff7ffff` to your kernel command line (GRUB / systemd-boot).
+On Fedora:
+
+```sh
+sudo grubby --update-kernel=ALL --args="amdgpu.ppfeaturemask=0xfff7ffff"
+sudo reboot
+```
+
+Or add `amdgpu.ppfeaturemask=0xfff7ffff` to your kernel command line (GRUB / systemd-boot) on other distros.
 
 > `0xfff7ffff` enables overdrive while keeping bit 19 (which can cause flicker/stutter on some displays) off. Verify after reboot with `cat /sys/module/amdgpu/parameters/ppfeaturemask`.
 
