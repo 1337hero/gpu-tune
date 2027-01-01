@@ -62,6 +62,25 @@ right to reject.
 
 Zero is a result. Write it down, with the duration.
 
+## How much a clean run proves
+
+Little. A perplexity pass is a coarse detector: it will show a systematic error
+and nothing else. The measured error rates on RDNA 4 are 1 per ~470,000 kernel
+steps at 0 mV and 1 per ~1,000–15,000 at -35 to -70 mV
+([address-flip-test](https://git.stilldeadco.de/hero/address-flip-test)). A
+two-minute canary cannot find a fault at that rate, and a clean result from one
+is not evidence of stability.
+
+`address-flip-test` is the tool built for this: it repeats four matrix kernels
+over identical input and counts wrong sums and wrong addresses directly, so it
+finds the fault in seconds at an undervolt. Use it to find the limit,
+`verify.sh` to confirm the setting you settled on survives real work.
+
+What the address-flip numbers mean in practice, from the report in
+`reports/2026-12-30-r9700-triple.md`: `-75 mV` bought ~150 MHz at the same
+210 W power limit and cost one silent wrong matmul every 13–20 seconds of
+sustained load, on cards that were clean for 2.4 million steps at 0 mV.
+
 ## Report fields
 
 `TEMPLATE.md` is the form. Evidence first, speedup last — deliberately.
